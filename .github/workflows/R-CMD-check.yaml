@@ -30,7 +30,7 @@ jobs:
       RGL_USE_NULL: true
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v6
 
       - uses: r-lib/actions/setup-pandoc@v2
 
@@ -38,7 +38,9 @@ jobs:
         with:
           r-version: ${{ matrix.config.r }}
           http-user-agent: ${{ matrix.config.http-user-agent }}
-          use-public-rspm: true
+          # as for nat, Posit binaries only on Linux: their macOS Rvcg fails to load
+          use-public-rspm: ${{ startsWith(matrix.config.os, 'ubuntu') }}
+          cran: https://cloud.r-project.org
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
